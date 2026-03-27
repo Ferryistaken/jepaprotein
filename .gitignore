@@ -1,0 +1,30 @@
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Training outputs (large files)
+outputs/data/
+outputs/checkpoints/
+outputs/mlruns/
+outputs/figures/
+outputs/*.log
+
+# Hydra
+outputs/
+multirun/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store

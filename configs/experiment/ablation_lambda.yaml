@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - override /model: lewm
+  - override /data: villin
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: ablation_lambda
+
+hydra:
+  sweeper:
+    params:
+      model.sigreg.lambda_weight: 0.01, 0.05, 0.1, 0.2, 0.5

@@ -1,0 +1,18 @@
+# @package _global_
+# v2: richer 33-dim ligand action (sorted per-residue distances + energy)
+defaults:
+  - override /model: lewm_misato
+  - override /data: misato
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: lewm_misato_1000_v2
+  seed: 42
+
+data:
+  dataset:
+    hdf5_path: ${output_dir}/data/misato_1000/raw/MD.hdf5
+    train_split: ${output_dir}/data/misato_1000/raw/train_MD.txt
+    val_split: ${output_dir}/data/misato_1000/raw/val_MD.txt
+    test_split: ${output_dir}/data/misato_1000/raw/test_MD.txt

@@ -1,0 +1,34 @@
+protein:
+  name: villin
+  pdb_id: 1VII
+  n_residues: 35
+
+simulation:
+  forcefield: amber14-all
+  water_model: tip3p
+  box_padding_nm: 1.0
+  ionic_strength_M: 0.15
+
+  integrator: LangevinMiddle
+  timestep_fs: 2.0
+  friction_ps: 1.0
+
+  temperatures_K: [300, 350, 400, 450, 500]
+  runs_per_temperature: 10
+  equilibration_ns: 1.0
+  production_ns: 100.0
+  save_interval_ps: 10.0
+
+  # Implicit solvent fallback (much faster for dev/testing)
+  implicit_solvent: false
+
+processing:
+  frame_skip: 10
+  distance_map_size: 64
+  normalize_distance_nm: 2.0
+
+dataset:
+  sub_trajectory_length: 4
+  train_runs_per_temp: 8
+  val_runs_per_temp: 1
+  test_runs_per_temp: 1

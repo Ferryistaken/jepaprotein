@@ -1,0 +1,26 @@
+encoder:
+  input_channels: 2
+  image_size: 64
+  patch_size: 8
+  hidden_dim: 192
+  num_layers: 12
+  num_heads: 3
+  mlp_ratio: 4
+  projector_dim: 192
+  projector_bn: true
+
+predictor:
+  hidden_dim: 192
+  num_layers: 6
+  num_heads: 16
+  dropout: 0.1
+  history_length: 3
+  action_dim: 33
+  projector_dim: 192
+  projector_bn: true
+
+sigreg:
+  num_projections: 1024
+  num_knots: 17
+  knot_range: [0.2, 4.0]
+  lambda_weight: 0.1

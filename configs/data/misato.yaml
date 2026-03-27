@@ -1,0 +1,10 @@
+protein:
+  name: misato
+
+dataset:
+  hdf5_path: ${output_dir}/data/misato_100/raw/MD.hdf5
+  train_split: ${output_dir}/data/misato_100/raw/train_MD.txt
+  val_split: ${output_dir}/data/misato_100/raw/val_MD.txt
+  test_split: ${output_dir}/data/misato_100/raw/test_MD.txt
+  sub_trajectory_length: 4
+  map_size: 64

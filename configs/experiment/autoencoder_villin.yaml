@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+  - override /model: lewm
+  - override /data: villin
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: autoencoder_villin
+  seed: 42
+
+# Override for autoencoder baseline
+model:
+  sigreg:
+    lambda_weight: 0.0

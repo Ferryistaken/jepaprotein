@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - override /model: lewm
+  - override /data: villin
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: lewm_villin
+  seed: 42

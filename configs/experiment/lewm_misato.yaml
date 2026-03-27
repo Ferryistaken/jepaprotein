@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - override /model: lewm_misato
+  - override /data: misato
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: lewm_misato
+  seed: 42
