@@ -87,34 +87,35 @@ def encode_ligand_geometry(
     pad_value: float = 2.0,
     normalize_angstrom: float = 20.0,
 ) -> np.ndarray:
-    """Encode ligand as sorted per-residue distances from ligand COM.
+    """Encode ligand as per-residue minimum contact distances.
 
-    Distances are sorted ascending (closest residues first) and padded/truncated
-    to action_dim. This preserves the full geometric relationship between ligand
-    and pocket, unlike mean/min summaries.
+    For each pocket residue, compute the minimum distance from that residue's
+    representative atom to ANY ligand atom. This captures ligand shape and
+    orientation — two differently-shaped ligands produce distinct contact
+    profiles even when their centers-of-mass are at the same position.
+
+    Distances are in residue order (not sorted), padded/truncated to action_dim.
 
     Returns:
-        (N_frames, action_dim) — sorted normalized distances, padded if needed
+        (N_frames, action_dim) — per-residue min contact distances, normalized
     """
     lig_coords = all_coords[:, ligand_start:, :]  # (N, L, 3)
-    lig_com = lig_coords.mean(axis=1, keepdims=True)  # (N, 1, 3)
-
     res_coords = all_coords[:, protein_rep_indices, :]  # (N, R, 3)
 
-    diff = res_coords - lig_com  # (N, R, 3)
-    dists = np.sqrt((diff * diff).sum(axis=-1))  # (N, R) in Angstroms
-    dists = dists / normalize_angstrom  # normalize
+    # Distance from each residue rep atom to every ligand atom: (N, R, L)
+    # res_coords[:, :, None, :] - lig_coords[:, None, :, :] → (N, R, L, 3)
+    diff = res_coords[:, :, None, :] - lig_coords[:, None, :, :]
+    all_dists = np.sqrt((diff * diff).sum(axis=-1))  # (N, R, L)
 
-    # Sort ascending: closest residues first
-    dists = np.sort(dists, axis=1)  # (N, R)
+    # Minimum distance from each residue to any ligand atom: (N, R)
+    min_dists = all_dists.min(axis=-1) / normalize_angstrom
 
-    N, R = dists.shape
+    N, R = min_dists.shape
     if R >= action_dim:
-        return dists[:, :action_dim].astype(np.float32)
+        return min_dists[:, :action_dim].astype(np.float32)
     else:
-        # Pad with pad_value (represents "no residue / very far")
         padded = np.full((N, action_dim), pad_value, dtype=np.float32)
-        padded[:, :R] = dists
+        padded[:, :R] = min_dists
         return padded
 
 

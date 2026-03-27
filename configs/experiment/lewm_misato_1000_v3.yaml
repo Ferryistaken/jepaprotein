@@ -1,0 +1,18 @@
+# @package _global_
+# v3: per-residue minimum atom contact distances (fix 3) + batch_size=160
+defaults:
+  - override /model: lewm_misato
+  - override /data: misato
+  - override /optimizer: adamw
+  - override /trainer: default
+
+experiment:
+  name: lewm_misato_1000_v3
+  seed: 42
+
+data:
+  dataset:
+    hdf5_path: ${output_dir}/data/misato_1000/raw/MD.hdf5
+    train_split: ${output_dir}/data/misato_1000/raw/train_MD.txt
+    val_split: ${output_dir}/data/misato_1000/raw/val_MD.txt
+    test_split: ${output_dir}/data/misato_1000/raw/test_MD.txt
